@@ -1,0 +1,1087 @@
+/* ==========================================================================
+   PolarFlow — Stream 2 Modern Autonomous Driving Academic Project Page
+   Modeled after RAD · VGGT · HUGSIM · WorldEngine
+   Cool Slate-Mist Layered Surfaces + Centered Academic Layout + VGGT Filmstrip
+   ========================================================================== */
+
+:root {
+  /* Layered Cool Mist & Crisp Academic Surfaces (Never Flat Stark White) */
+  --bg-page: #f6f8fb;
+  --bg-mist: #edf1f7;
+  --bg-container: #f1f4f9;
+  --bg-card: #ffffff;
+  --bg-pill-track: #e6ebf3;
+
+  --border-soft: #dce3ee;
+  --border-strong: #c5cfde;
+
+  /* Typography & Academic Royal Blue (Matching CQU & AutoILab Blue) */
+  --text-main: #18212f;
+  --text-body: #2d3748;
+  --text-muted: #5a6679;
+  --btn-dark: #262c36;
+  --btn-dark-hover: #151920;
+
+  --blue: #1a56db;
+  --blue-hover: #1545b3;
+  --blue-ring: #3b82f6;
+  --blue-tint: #eef4ff;
+
+  --font-head: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --max-academic: 1160px;
+  --max-reading: 1000px;
+  --header-h: 56px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img, svg, video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--blue-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-synthesis: none;
+  text-wrap: balance;
+}
+
+.container-academic {
+  width: min(var(--max-academic), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.container-reading {
+  width: min(var(--max-reading), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Sticky Frosted Navigation Bar (WorldEngine Style)
+   ========================================================================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(246, 248, 251, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-inner {
+  width: min(var(--max-academic), calc(100% - 48px));
+  margin-inline: auto;
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+.nav-brand:hover {
+  opacity: 0.84;
+}
+
+.nav-cqu {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.nav-lab {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-sep,
+.inst-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+.inst-sep {
+  height: 24px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-item {
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 6px 0;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+.nav-item:hover,
+.nav-item[aria-current="location"] {
+  color: var(--blue);
+}
+
+/* ==========================================================================
+   Hero + VGGT Tightly Pulled-Up Teaser Video
+   ========================================================================== */
+.hero-band {
+  padding: 40px 0 34px;
+}
+
+.hero-center {
+  text-align: center;
+}
+
+.publication-title {
+  margin: 0 auto;
+  max-width: 1080px;
+  font-size: clamp(1.62rem, 2.5vw, 2.26rem);
+  font-weight: 750;
+  line-height: 1.24;
+  letter-spacing: -0.022em;
+  color: var(--text-main);
+}
+
+.publication-authors {
+  margin: 22px auto 0;
+  max-width: 650px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 20px;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.author-block {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.author-block sup {
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--text-muted);
+  margin-left: 1px;
+}
+
+.publication-affiliations {
+  margin: 16px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.inst-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-cqu-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.hero-lab-logo {
+  height: 33px;
+  width: auto;
+  object-fit: contain;
+}
+
+.inst-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  max-width: 1000px;
+  font-size: 0.91rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.inst-item {
+  display: inline-block;
+}
+
+.inst-item sup {
+  font-size: 0.76em;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.inst-item a {
+  color: var(--text-body);
+}
+.inst-item a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.author-footnotes {
+  margin: 2px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.author-footnotes sup {
+  margin-right: 2px;
+}
+
+/* Classic CVPR / NeurIPS Rounded Dark Pill Buttons (RAD / VGGT / HUGSIM) */
+.publication-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.pill-btn.is-dark {
+  background-color: var(--btn-dark);
+  color: #ffffff;
+}
+.pill-btn.is-dark:hover {
+  background-color: var(--btn-dark-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pill-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.pill-btn[hidden] {
+  display: none !important;
+}
+
+.btn-soon {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #dbeafe;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.btn-soon[hidden] {
+  display: none !important;
+}
+
+/* Closed-Loop Main Video Element */
+.main-player-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0d1117;
+}
+
+/* Segmented Pill Controls */
+.seg-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-pill-track);
+  gap: 2px;
+}
+
+.seg-pill {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-head);
+  font-size: 0.81rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seg-pill:hover {
+  color: var(--text-main);
+}
+.seg-pill[aria-pressed="true"] {
+  background: var(--bg-card);
+  color: var(--blue);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+/* ==========================================================================
+   Alternating Cool-Mist Academic Bands (HUGSIM .is-light + RAD Containers)
+   ========================================================================== */
+.page-band {
+  padding: 54px 0;
+  scroll-margin-top: var(--header-h);
+}
+
+.page-band.is-mist-band {
+  background-color: var(--bg-mist);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.page-band.is-abstract-band {
+  padding: 40px 0 46px;
+}
+
+.section-heading {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: clamp(1.48rem, 2.2vw, 1.86rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.section-heading.is-left {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.section-intro {
+  margin: -4px auto 22px;
+  max-width: 940px;
+  text-align: center;
+  font-size: 0.98rem;
+  color: var(--text-body);
+}
+
+.academic-prose {
+  margin: 0;
+  font-size: 0.99rem;
+  line-height: 1.74;
+  color: var(--text-body);
+  text-align: justify;
+}
+
+.academic-prose.is-narrow-prose {
+  max-width: 1000px;
+  margin: 0 auto 24px;
+}
+
+.academic-prose + .academic-prose {
+  margin-top: 12px;
+}
+
+.academic-prose code,
+.section-intro code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(26, 86, 219, 0.08);
+  color: var(--text-main);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.abstract-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 28px 34px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+/* ==========================================================================
+   Closed-Loop Showcase (RAD Rounded Container + VGGT Blue-Ring Filmstrip)
+   ========================================================================== */
+.showcase-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 24px 26px 22px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.showcase-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.dataset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.filter-chip {
+  border: 1px solid transparent;
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filter-chip:hover {
+  background: var(--bg-pill-track);
+  color: var(--text-main);
+}
+.filter-chip[aria-pressed="true"] {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.main-player-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+}
+
+.player-caption {
+  margin: 14px auto 0;
+  text-align: center;
+  font-size: 0.93rem;
+  color: var(--text-body);
+}
+
+.caption-dash {
+  margin-inline: 6px;
+  color: var(--text-muted);
+}
+
+/* VGGT-Style Interactive Horizontal Thumbnail Filmstrip */
+.filmstrip-wrap {
+  margin-top: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strip-nav {
+  width: 32px;
+  height: 76px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.strip-nav:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.thumbnail-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 8px 4px 10px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  flex: 1 1 auto;
+}
+
+.thumbnail-strip::-webkit-scrollbar {
+  height: 6px;
+}
+.thumbnail-strip::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 10px;
+}
+.thumbnail-strip::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+
+.thumb-item {
+  flex: 0 0 158px;
+  width: 158px;
+  max-width: 158px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thumb-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  background: #0d1117;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.thumb-item:hover .thumb-frame {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+}
+
+.thumb-item[aria-pressed="true"] .thumb-frame {
+  border-color: var(--blue-ring);
+  transform: scale(1.04);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+}
+
+.thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-caption {
+  margin-top: 6px;
+  display: block;
+  font-family: var(--font-head);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--text-body);
+  line-height: 1.28;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumb-item[aria-pressed="true"] .thumb-caption {
+  color: var(--blue);
+}
+
+.thumb-sub {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Clean White Figure Cards (Seamless Paper Integration)
+   ========================================================================== */
+.figure-card {
+  margin: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 22px 26px 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.zoom-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--bg-card);
+  cursor: zoom-in;
+}
+
+.zoom-trigger img {
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.figure-card figcaption {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #eef2f7;
+  text-align: center;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Quantitative Booktabs Card & Latency Comparison Card
+   ========================================================================== */
+.table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 22px 24px 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.035);
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.booktabs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 0.88rem;
+  border-top: 1.8px solid var(--text-main);
+  border-bottom: 1.8px solid var(--text-main);
+}
+
+.booktabs-table th,
+.booktabs-table td {
+  padding: 8px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.booktabs-table th:first-child,
+.booktabs-table td:first-child {
+  text-align: left;
+  padding-left: 6px;
+}
+
+.booktabs-table th.is-left,
+.booktabs-table td.is-left {
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.booktabs-table th.is-center,
+.booktabs-table td.is-center {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.booktabs-table thead tr.super-head th {
+  padding: 8px 10px 5px;
+  text-align: center;
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.booktabs-table thead tr.super-head th.has-cmidrule {
+  position: relative;
+}
+.booktabs-table thead tr.super-head th.has-cmidrule::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 1px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.booktabs-table thead tr.col-head th {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-body);
+  border-bottom: 1px solid var(--text-main);
+}
+
+.booktabs-table thead th abbr {
+  text-decoration: none;
+  border-bottom: 1px dotted var(--border-strong);
+  cursor: help;
+}
+
+.booktabs-table tbody tr {
+  border-bottom: 1px solid #eef2f7;
+}
+.booktabs-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.booktabs-table tr.is-ref td {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.booktabs-table tr.group-divider td {
+  padding: 7px 10px;
+  text-align: left !important;
+  padding-left: 6px !important;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: #f8fafd;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.booktabs-table tr.is-ours-sft td {
+  background: #f5f8ff;
+  font-weight: 500;
+}
+
+.booktabs-table tr.is-ours td {
+  background: var(--blue-tint);
+  color: var(--text-main);
+  font-weight: 650;
+}
+
+.booktabs-table td.is-primary {
+  font-weight: 600;
+}
+
+.booktabs-table td.is-best {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.booktabs-table tr.is-ours td.is-best {
+  color: var(--blue);
+}
+
+.booktabs-table td.is-second {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.table-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   BibTeX & Footer
+   ========================================================================== */
+.bibtex-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.copy-pill {
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 6px 16px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-head);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-pill:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.bibtex-box {
+  margin: 0;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-soft);
+  background: var(--bg-mist);
+  padding: 28px 0 34px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.footer-cqu {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-lab {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-org {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-head);
+  font-size: 0.86rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Lightbox
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-inner {
+  max-width: min(95vw, 1520px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 83vh;
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.lightbox-caption {
+  margin: 0;
+  max-width: 880px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  border: 0;
+  border-radius: 8px;
+  padding: 7px 15px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .footer-inner,
+  .footer-brand {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .container-academic,
+  .container-reading,
+  .nav-inner {
+    width: calc(100% - 28px);
+  }
+
+  .nav-inner {
+    flex-wrap: wrap;
+    padding: 8px 0 6px;
+    gap: 6px 12px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 3px;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item {
+    font-size: 0.65rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-band {
+    padding: 32px 0 36px;
+  }
+
+  .page-band {
+    padding: 40px 0;
+    scroll-margin-top: 100px;
+  }
+
+  .abstract-card,
+  .showcase-container,
+  .figure-card,
+  .table-card {
+    padding: 16px 15px;
+  }
+
+  .academic-prose {
+    text-align: left;
+  }
+
+  .strip-nav {
+    display: none;
+  }
+
+  .thumb-item {
+    flex: 0 0 138px;
+    width: 138px;
+    max-width: 138px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

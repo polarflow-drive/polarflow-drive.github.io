@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies</title>
+  <meta name="description" content="PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies. 93.76 PDMS &amp; 93.00 EPDMS on NAVSIM in one flow step.">
+  <link rel="canonical" href="https://polarflow-drive.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://polarflow-drive.github.io/">
+  <meta property="og:title" content="PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies">
+  <meta property="og:description" content="World-guided RL via attraction and repulsion for one-step autonomous driving policies. 93.76 PDMS &amp; 93.00 EPDMS on NAVSIM in one flow step.">
+  <meta property="og:image" content="https://polarflow-drive.github.io/assets/figures/fig2_architecture.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies">
+  <meta name="twitter:description" content="93.76 PDMS &amp; 93.00 EPDMS on NAVSIM in one flow step, plus SOTA zero-shot transfer on nuScenes, HUGSIM, and WorldEngine.">
+  <meta name="twitter:image" content="https://polarflow-drive.github.io/assets/figures/fig2_architecture.png">
+  <link rel="icon" type="image/png" href="assets/logos/cqu-emblem.png?v=20261225p">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261231c">
+</head>
+<body id="top">
+
+  <!-- Sticky Frosted Top Navigation (WorldEngine / Modern CVPR Style) -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="PolarFlow home">
+        <img class="nav-cqu" src="assets/logos/cqu-emblem.png?v=20261225p" width="220" height="220" alt="Chongqing University">
+        <span class="nav-sep" aria-hidden="true"></span>
+        <img class="nav-lab" src="assets/logos/autoilab-logo.png?v=20261225p" width="531" height="144" alt="AutoILab">
+      </a>
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a class="nav-item" href="#abstract" data-nav-section="abstract">Abstract</a>
+        <a class="nav-item" href="#framework" data-nav-section="framework">Framework</a>
+        <a class="nav-item" href="#benchmarks" data-nav-section="benchmarks">Benchmarks</a>
+        <a class="nav-item" href="#closed-loop" data-nav-section="closed-loop">Closed-Loop</a>
+        <a class="nav-item" href="#qualitative" data-nav-section="qualitative">SFT vs. RL</a>
+        <a class="nav-item" href="#bibtex" data-nav-section="bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         HERO + COMPACT PULL-UP TEASER VIDEO (VGGT / HUGSIM / RAD STYLE)
+    ================================================================ -->
+    <section class="hero-band" id="hero">
+      <div class="container-academic hero-center">
+        <h1 class="publication-title">
+          PolarFlow: World&#8209;Guided Reinforcement Learning via Attraction and Repulsion for One&#8209;Step Driving Policies
+        </h1>
+
+        <div class="publication-authors" id="hero-authors">
+          <span class="author-block">Yuhao Wei<sup>1,*</sup></span>
+          <span class="author-block">Ze Xu<sup>1,*</sup></span>
+          <span class="author-block">Delin Ouyang<sup>1</sup></span>
+          <span class="author-block">Chen Yang<sup>1</sup></span>
+          <span class="author-block">Rende Cheng<sup>1</sup></span>
+          <span class="author-block">Yingchen Wang<sup>1</sup></span>
+          <span class="author-block">Jie Li<sup>1,&dagger;</sup></span>
+          <span class="author-block">Gang He<sup>2,3,&dagger;</sup></span>
+          <span class="author-block">Zhanhua Zhang<sup>4</sup></span>
+          <span class="author-block">Guofa Li<sup>1</sup></span>
+        </div>
+
+        <div class="publication-affiliations">
+          <div class="inst-badges">
+            <a href="https://www.cqu.edu.cn/" target="_blank" rel="noopener noreferrer" title="Chongqing University">
+              <img class="hero-cqu-logo" src="assets/logos/cqu-emblem.png?v=20261225p" width="220" height="220" alt="Chongqing University">
+            </a>
+            <span class="inst-sep" aria-hidden="true"></span>
+            <a href="https://github.com/AutomotiveIntelligenceLab" target="_blank" rel="noopener noreferrer" title="Automotive Intelligence Lab (AutoILab)">
+              <img class="hero-lab-logo" src="assets/logos/autoilab-logo.png?v=20261225p" width="531" height="144" alt="AutoILab">
+            </a>
+          </div>
+          <div class="inst-list">
+            <span class="inst-item"><sup>1</sup>College of Mechanical and Vehicle Engineering, <a href="https://www.cqu.edu.cn/" target="_blank" rel="noopener noreferrer">Chongqing University</a></span>
+            <span class="inst-item"><sup>2</sup>School of Vehicle and Mobility, Tsinghua University</span>
+            <span class="inst-item"><sup>3</sup>Chongqing Changan Automobile Co., Ltd.</span>
+            <span class="inst-item"><sup>4</sup>Geely Automobile Research Institute (Ningbo) Co., Ltd.</span>
+          </div>
+          <p class="author-footnotes">
+            <span><sup>*</sup>Equal contribution</span>
+            <span><sup>&dagger;</sup>Corresponding authors</span>
+          </p>
+        </div>
+
+        <!-- Dark Rounded Pill Links (Classic RAD / VGGT / HUGSIM Action Row) -->
+        <div class="publication-links" id="hero-actions">
+          <a class="pill-btn is-dark" id="action-paper" href="https://arxiv.org/abs/2612.50734" target="_blank" rel="noopener noreferrer" title="arXiv:2612.50734">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Paper</span>
+          </a>
+          <a class="pill-btn is-dark" id="action-code" href="https://github.com/wyh-autonomy/PolarFlow" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Code</span>
+          </a>
+          <a class="pill-btn is-dark" id="action-hf" href="https://huggingface.co/wyhatm/PolarFlow" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span>Hugging Face</span>
+          </a>
+          <a class="pill-btn is-dark" href="#benchmarks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Benchmarks</span>
+          </a>
+          <a class="pill-btn is-dark" href="#closed-loop">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            <span>Closed-Loop</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ABSTRACT (IMMEDIATELY UP FRONT BELOW HERO — RAD STYLE)
+    ================================================================ -->
+    <section class="page-band is-mist-band is-abstract-band" id="abstract">
+      <div class="container-reading">
+        <h2 class="section-heading">Abstract</h2>
+        <div class="abstract-card">
+          <p class="academic-prose">
+            World-action models (WAMs) leverage scenario prediction to provide flow-matching action experts with rich spatiotemporal priors for end-to-end autonomous driving. However, existing WAMs entangle scene conditioning and policy exploration with action-level noise and stochastic transitions, yielding redundant, noise-sensitive world features and limited, inefficient exploration for one-step planners. We train <strong>PolarFlow</strong>, a one-step planner, with world-guided RL that combines attraction and repulsion in control space. It aggregates multi-view dynamics into compact scene registers and injects these world representations into action generation via asymmetric joint attention and adaptive layer normalization. During training, ExploreNet queries the same registers to guide joint sampling of longitudinal acceleration and yaw rate sequences, generating a group of candidate trajectories per scene for RL. One-step reinforcement flow distillation maps signed advantages derived from intra-group reward differences to a single velocity target. This target jointly updates the world model and planner, steering the policy toward higher-reward maneuvers and away from lower-reward ones. Trained solely on NAVSIM, PolarFlow generates a single trajectory in one step, scoring <strong>93.76 PDMS</strong> and <strong>93.00 EPDMS</strong> on <code>navtest</code>. It also sets the state of the art in zero-shot planning on nuScenes and in closed-loop driving on HUGSIM and WorldEngine.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FRAMEWORK
+    ================================================================ -->
+    <section class="page-band" id="framework">
+      <div class="container-academic">
+        <h2 class="section-heading">Framework</h2>
+        <p class="academic-prose is-narrow-prose">
+          PolarFlow couples an 8-layer World Expert and an 8-layer Action Expert through 16 shared scene registers. At deployment, the Action Expert reads cached World Expert K/V features and pooled registers via AdaLN to emit a 4-second 40&times;2 <em>(a, &omega;)</em> control sequence in one Euler step (&tau; = 0). ExploreNet and Signed A<sup>2</sup>D run exclusively during RL post-training and are dropped at test time.
+        </p>
+
+        <figure class="figure-card">
+          <button class="zoom-trigger" type="button" data-zoom-src="assets/figures/fig2_architecture.png?v=20261224g" data-zoom-caption="Figure 1. PolarFlow framework: shared scene registers guide one-step action generation and training-only Signed A²D reinforcement flow distillation.">
+            <img src="assets/figures/fig2_architecture.png?v=20261224g" width="3188" height="1575" loading="lazy" decoding="async" alt="PolarFlow framework overview">
+          </button>
+          <figcaption class="fact-line">Figure 1. PolarFlow architecture and Signed A<sup>2</sup>D distillation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         QUANTITATIVE EVALUATION (BOOKTABS + LATENCY COMPARISON)
+    ================================================================ -->
+    <section class="page-band is-mist-band" id="benchmarks">
+      <div class="container-academic">
+        <h2 class="section-heading">Quantitative Evaluation</h2>
+        <p class="section-intro">
+          Trained solely on NAVSIM <code>navtrain</code>. Bold indicates the best score within each evaluated group; underline indicates the second best.
+        </p>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div class="seg-pills" role="group" aria-label="Benchmark table">
+              <button class="seg-pill" type="button" data-bench-tab="navsimV1" aria-pressed="true">NAVSIM v1 (PDMS)</button>
+              <button class="seg-pill" type="button" data-bench-tab="navsimV2" aria-pressed="false">NAVSIM v2 (EPDMS)</button>
+              <button class="seg-pill" type="button" data-bench-tab="nuscenes" aria-pressed="false">Zero-Shot nuScenes</button>
+              <button class="seg-pill" type="button" data-bench-tab="closedLoop" aria-pressed="false">Closed-Loop (HUGSIM &amp; WorldEngine)</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="booktabs-table" id="bench-table"></table>
+          </div>
+          <p class="table-note" id="bench-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CLOSED-LOOP EVALUATION (RAD ROUNDED CONTAINER + VGGT FILMSTRIP)
+    ================================================================ -->
+    <section class="page-band" id="closed-loop">
+      <div class="container-academic">
+        <h2 class="section-heading">Closed-Loop Evaluation in 3DGS &amp; Reactive Traffic</h2>
+        <p class="section-intro">
+          Deployed zero-shot without external scorers or target-domain fine-tuning across photorealistic 3D Gaussian Splatting scenes in <strong>HUGSIM</strong> and reactive multi-agent traffic in <strong>WorldEngine</strong>. Click any scene thumbnail below to switch rollouts.
+        </p>
+
+        <!-- RAD-Style Rounded Cool-Mist Showcase Container -->
+        <div class="showcase-container">
+          <div class="showcase-toolbar">
+            <div class="seg-pills" role="group" aria-label="Simulator">
+              <button class="seg-pill" type="button" data-cl-sim="hugsim" aria-pressed="true">HUGSIM · 3DGS (12 Scenes)</button>
+              <button class="seg-pill" type="button" data-cl-sim="worldengine" aria-pressed="false">WorldEngine · Reactive IDM (16 Scenes)</button>
+            </div>
+            <div class="dataset-chips" id="cl-filter-bar" role="group" aria-label="Dataset or city filter"></div>
+          </div>
+
+          <div class="main-player-box">
+            <video id="demo-video" autoplay loop controls playsinline muted preload="metadata"
+                   poster="assets/videos/hugsim/I.jpg"
+                   src="assets/videos/hugsim/I.mp4"></video>
+          </div>
+
+          <p class="player-caption">
+            <strong id="demo-title">Right Turn at a Junction (KITTI-360)</strong>
+            <span class="caption-dash">—</span>
+            <span id="demo-desc">The lead car continues ahead as the ego vehicle decelerates and turns right into a side street.</span>
+          </p>
+
+          <!-- VGGT-Style Horizontal Interactive Filmstrip with Royal-Blue Selection Ring -->
+          <div class="filmstrip-wrap">
+            <button class="strip-nav is-prev" type="button" id="strip-prev" aria-label="Previous scenes">&#8249;</button>
+            <div class="thumbnail-strip" id="demo-thumbs" role="list"></div>
+            <button class="strip-nav is-next" type="button" id="strip-next" aria-label="Next scenes">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SFT vs. RL QUALITATIVE COMPARISON (RAD / HUGSIM COMPARISON BAND)
+    ================================================================ -->
+    <section class="page-band is-mist-band" id="qualitative">
+      <div class="container-academic">
+        <h2 class="section-heading">SFT vs. RL: Trajectories and Register Attention</h2>
+        <p class="academic-prose is-narrow-prose">
+          Comparing 4 s planned trajectories before (orange dashed) and after (cyan solid) RL shows greater forward progress through bends and intersections while preventing at-fault lead-vehicle collisions and off-road turns. The overlaid scene-register attention from the RL model highlights lead vehicles, work zones, and turning corridors.
+        </p>
+
+        <figure class="figure-card">
+          <button class="zoom-trigger" type="button" data-zoom-src="assets/figures/fig3_navtest.jpg" data-zoom-caption="Figure 2. SFT (dashed orange) and RL (solid cyan) 4 s trajectories in BEV and front-view image overlaid with scene-register attention from the RL model across 8 NAVSIM navtest scenes.">
+            <img src="assets/figures/fig3_navtest.jpg" width="2700" height="828" loading="lazy" decoding="async" alt="SFT vs RL trajectories and register attention">
+          </button>
+          <figcaption class="fact-line">Figure 2. SFT and RL trajectories with scene-register attention from the RL model</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BIBTEX (RAD / VGGT CLEAN CITATION BLOCK)
+    ================================================================ -->
+    <section class="page-band" id="bibtex">
+      <div class="container-academic">
+        <div class="bibtex-top">
+          <h2 class="section-heading is-left">BibTeX</h2>
+          <button class="copy-pill" type="button" id="copy-bib-btn">Copy BibTeX</button>
+        </div>
+        <pre class="bibtex-box" id="bibtex-code">@misc{wei2026polarflowworldguidedreinforcementlearning,
+  title         = {PolarFlow: World-Guided Reinforcement Learning via Attraction and Repulsion for One-Step Driving Policies},
+  author        = {Yuhao Wei and Ze Xu and Delin Ouyang and Chen Yang and
+                   Rende Cheng and Yingchen Wang and Jie Li and Gang He and
+                   Zhanhua Zhang and Guofa Li},
+  year          = {2026},
+  eprint        = {2612.50734},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.50734}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Academic Institutional Footer -->
+  <footer class="site-footer">
+    <div class="container-academic footer-inner">
+      <div class="footer-brand">
+        <a href="https://www.cqu.edu.cn/" target="_blank" rel="noopener noreferrer" aria-label="Chongqing University">
+          <img class="footer-cqu" src="assets/logos/cqu-emblem.png?v=20261225p" width="220" height="220" alt="Chongqing University">
+        </a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="https://github.com/AutomotiveIntelligenceLab" target="_blank" rel="noopener noreferrer" aria-label="Automotive Intelligence Lab">
+          <img class="footer-lab" src="assets/logos/autoilab-logo.png?v=20261225p" width="531" height="144" alt="AutoILab">
+        </a>
+        <span class="footer-org">
+          Automotive Intelligence Lab (AutoILab), Chongqing University
+        </span>
+      </div>
+      <div class="footer-links">
+        <a id="footer-paper" href="https://arxiv.org/abs/2612.50734" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Figure Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Figure viewer">
+    <button class="lightbox-close" type="button" id="lightbox-close">Close</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/site-config.js?v=20270101c"></script>
+  <script src="js/app.js?v=20270101a"></script>
+</body>
+</html>
